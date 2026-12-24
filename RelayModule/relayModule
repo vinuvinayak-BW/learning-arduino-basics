@@ -1,0 +1,35 @@
+String message = "";
+char c_data;
+int pin = 5;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(pin, OUTPUT);
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    c_data = Serial.read();
+
+    if (c_data != '\n') {
+      message = message + c_data;
+    } 
+    else {
+      message.trim(); // Removes hidden '\r' or extra spaces
+
+      if (message == "ON") {
+        digitalWrite(pin, LOW);
+        Serial.println("Bulb is ON");
+      } 
+      else if (message == "OFF") { // Changed from 'else' to 'else if'
+        digitalWrite(pin, HIGH);
+        Serial.println("Bulb is OFF");
+      } 
+      else {
+        Serial.println("Send ON to turn on the bulb and OFF to turn off the bulb");
+      }
+      
+      message = ""; // Reset message once at the end
+    }
+  }
+}
