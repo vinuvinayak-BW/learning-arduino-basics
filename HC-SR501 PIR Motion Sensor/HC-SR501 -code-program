@@ -1,0 +1,29 @@
+
+int relay=5;
+int sensor=4;
+int value=0;
+int dt=40000;
+int dt2=200;
+void setup() {
+  // put your setup code here, to run once:
+pinMode(relay,OUTPUT);
+pinMode(sensor,INPUT);
+pinMode(13,OUTPUT);
+delay(dt);
+pinMode(13,HIGH);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+value=digitalRead(sensor);
+if(value==1)
+{
+  digitalWrite(relay,LOW);
+delay(dt);
+}
+if(value==0)
+{
+  digitalWrite(relay,HIGH);
+    delay(dt);
+}
+}
