@@ -1,0 +1,23 @@
+int ADC_value;
+float voltage;
+int DC=A0;
+int dt=500;
+
+void setup() {
+  // put your setup code here, to run once:
+pinMode(DC,INPUT);
+Serial.begin(9600);
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+ADC_value=analogRead(DC);
+Serial.print("ADC_values :");
+Serial.print(ADC_value);
+voltage=(ADC_value*5.0)/1023.0;
+Serial.print(", Voltage : ");
+Serial.print(voltage);
+Serial.println(" V ");
+delay(dt);
+}
