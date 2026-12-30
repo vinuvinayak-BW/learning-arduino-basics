@@ -1,0 +1,42 @@
+int buttonState=0;
+int sensorState=0;
+String mode="de-active";
+
+
+void setup() {
+  // put your setup code here, to run once:
+pinMode(2,INPUT_PULLUP);
+pinMode(3,INPUT_PULLUP);
+pinMode(4,OUTPUT);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+buttonState=digitalRead(2);
+sensorState=digitalRead(3);
+if ((buttonState== 0 && mode== "de-active" ))
+{
+  while(buttonstate==0)
+  {
+    buttonState=digitalRead(2);
+  }
+  mode="active";
+}
+if((sensorState==0 && mode=="active"))
+{
+  digitalWirte(4,LOW);
+}
+if((sensorState==1 && mode=="active"))
+{
+  digitalWirte(4,HIGH);
+}
+
+if ((buttonState== 0 && mode== "active" ))
+{
+    while(buttonstate==0)
+  {
+    buttonState=digitalRead(2);
+  }
+  mode="de-active";
+}
+}
