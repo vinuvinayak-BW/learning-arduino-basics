@@ -1,0 +1,48 @@
+int buttonpin=7;
+int relaupin=8;
+int floatSwitchpin=9;
+int buzzpin=10;
+
+bool buttonState;
+bool floatState;
+bool pumpRunning=flase;
+
+
+void setup() {
+  // put your setup code here, to run once:
+
+pinMode(buttonpin,INPUT_PULLUP);
+pinMode(floatSwitchpin,INPUT_PULLUP);
+pinMode(relayPin,OUTPUT);
+pinMode(buzzpin,OUTPUT);
+
+digitalWrite(relaypin,HIGH);
+
+digitalWrite(buzzpin,LOW);
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+buttonState=digitalRead(buttonpin);
+floatState=digitalRead(floatSwitchpin);
+
+if(floatState == LOW && pumpRunning== flase)
+{
+  tone(buzzpin,1000,300);
+  delay(500);
+}
+if(buttonState==LOW && pumpRunning== flase)
+{
+  pumpRunning= true;
+  digitalWrite(relaypin,LOW);
+  digitalWrite(buzzpin,LOW);
+   delay(200);
+}
+if(pumpRunning==true && floatStae== LOW )
+{
+  tone(buzzpin,2000,500);
+   delay(500);
+   pumpRunning= flase;
+}
+}
