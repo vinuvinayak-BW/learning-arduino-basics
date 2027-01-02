@@ -1,0 +1,25 @@
+
+#define sensorpower 7
+#define sensorpin A0
+
+
+void setup() {
+  // put your setup code here, to run once:
+pinMode(senspower,OUTPUT);
+digitalWrite(senspower,LOW);
+Serial.begin(9600);
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+digitalWrite(senspower,HIGH);
+delay(10);
+int level =analogRead(senspin);
+digitalWrite(senspower,LOW);
+Serial.print("water level :");
+Serial.print(level);
+
+
+delay(1000);
+}
